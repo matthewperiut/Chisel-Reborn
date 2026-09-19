@@ -24,7 +24,7 @@ public class InventoryUtil
     {
         Container result = new ChiselInventory();
         if (!bcc.isEmpty()) {
-            result.setItem(0, bcc.itemCopyStream().findFirst().orElse(ItemStack.EMPTY));
+            result.setItem(0, bcc.itemCopies().findFirst().orElse(ItemStack.EMPTY));
         }
         return result;
     }

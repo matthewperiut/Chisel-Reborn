@@ -143,7 +143,7 @@ public class ChiselItem extends BundleItem implements MenuProvider
 
             ItemStack itemStack;
             if (!bcc.isEmpty()) {
-                itemStack = bcc.itemCopyStream().findFirst().orElse(ItemStack.EMPTY);
+                itemStack = bcc.itemCopies().findFirst().orElse(ItemStack.EMPTY);
             }
             else {
                 List<Item> items = ChiselGroupLookup.getBlocksInGroup(state.getBlock().asItem());
