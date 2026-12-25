@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/red_sandstone",
+  "result": {
+    "id": "chisel:cracked/red_sandstone"
+  }
+}

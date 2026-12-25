@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:oak_planks",
+    "chisel:braid/oak_planks",
+    "chisel:crude_horizontal/oak_planks",
+    "chisel:crude_paneling/oak_planks",
+    "chisel:crude_vertical/oak_planks",
+    "chisel:encased/oak_planks",
+    "chisel:encased_large/oak_planks",
+    "chisel:encased_smooth/oak_planks",
+    "chisel:large/oak_planks",
+    "chisel:log_bordered/oak_planks",
+    "chisel:paneling/oak_planks",
+    "chisel:shipping_crate/oak_planks",
+    "chisel:smooth/oak_planks",
+    "chisel:stacked/oak_planks",
+    "chisel:vertical/oak_planks"
+  ]
+}

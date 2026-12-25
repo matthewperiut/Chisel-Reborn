@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/bamboo_planks",
+  "result": {
+    "id": "chisel:encased/bamboo_planks"
+  }
+}

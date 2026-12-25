@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:cherry_planks",
+    "chisel:braid/cherry_planks",
+    "chisel:crude_horizontal/cherry_planks",
+    "chisel:crude_paneling/cherry_planks",
+    "chisel:crude_vertical/cherry_planks",
+    "chisel:encased/cherry_planks",
+    "chisel:encased_large/cherry_planks",
+    "chisel:encased_smooth/cherry_planks",
+    "chisel:large/cherry_planks",
+    "chisel:log_bordered/cherry_planks",
+    "chisel:paneling/cherry_planks",
+    "chisel:shipping_crate/cherry_planks",
+    "chisel:smooth/cherry_planks",
+    "chisel:stacked/cherry_planks",
+    "chisel:vertical/cherry_planks"
+  ]
+}

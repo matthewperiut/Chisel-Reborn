@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/quartz_block",
+  "result": {
+    "id": "chisel:encased_bricks/quartz"
+  }
+}

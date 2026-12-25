@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:acacia_planks",
+    "chisel:braid/acacia_planks",
+    "chisel:crude_horizontal/acacia_planks",
+    "chisel:crude_paneling/acacia_planks",
+    "chisel:crude_vertical/acacia_planks",
+    "chisel:encased/acacia_planks",
+    "chisel:encased_large/acacia_planks",
+    "chisel:encased_smooth/acacia_planks",
+    "chisel:large/acacia_planks",
+    "chisel:log_bordered/acacia_planks",
+    "chisel:paneling/acacia_planks",
+    "chisel:shipping_crate/acacia_planks",
+    "chisel:smooth/acacia_planks",
+    "chisel:stacked/acacia_planks",
+    "chisel:vertical/acacia_planks"
+  ]
+}

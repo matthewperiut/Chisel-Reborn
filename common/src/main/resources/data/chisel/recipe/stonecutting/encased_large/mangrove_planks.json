@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/mangrove_planks",
+  "result": {
+    "id": "chisel:encased_large/mangrove_planks"
+  }
+}

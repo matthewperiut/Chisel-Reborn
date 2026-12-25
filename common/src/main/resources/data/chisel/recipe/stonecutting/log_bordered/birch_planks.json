@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/birch_planks",
+  "result": {
+    "id": "chisel:log_bordered/birch_planks"
+  }
+}

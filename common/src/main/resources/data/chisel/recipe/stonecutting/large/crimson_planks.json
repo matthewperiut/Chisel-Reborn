@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/crimson_planks",
+  "result": {
+    "id": "chisel:large/crimson_planks"
+  }
+}

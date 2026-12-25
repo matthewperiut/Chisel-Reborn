@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/emerald_block",
+  "result": {
+    "id": "chisel:panel/emerald_block"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/diamond_block",
+  "result": {
+    "id": "chisel:four/diamond_block"
+  }
+}

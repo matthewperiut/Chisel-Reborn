@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/purpur_block",
+  "result": {
+    "id": "chisel:dent/purpur"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/gold_block",
+  "result": {
+    "id": "chisel:brick/gold_block"
+  }
+}
