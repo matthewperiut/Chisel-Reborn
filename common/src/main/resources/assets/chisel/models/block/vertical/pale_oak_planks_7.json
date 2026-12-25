@@ -1,0 +1,7 @@
+{
+    "parent": "block/cube_all",
+    "textures": {
+        "all": "chisel:block/ctm/vertical/pale_oak_planks/7",
+        "particle": "chisel:block/vertical/pale_oak_planks"
+    }
+}
