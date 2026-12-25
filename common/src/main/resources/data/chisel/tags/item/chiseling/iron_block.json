@@ -1,0 +1,20 @@
+{
+  "values": [
+    "minecraft:iron_block",
+    "chisel:brick/iron_block",
+    "chisel:coin_heads/iron_block",
+    "chisel:coin_tails/iron_block",
+    "chisel:crate_dark/iron_block",
+    "chisel:crate_light/iron_block",
+    "chisel:gears/iron_block",
+    "chisel:largeingot/iron_block",
+    "chisel:moon/iron_block",
+    "chisel:plates/iron_block",
+    "chisel:rivets/iron_block",
+    "chisel:simple/iron_block",
+    "chisel:smallingot/iron_block",
+    "chisel:space/iron_block",
+    "chisel:spaceblack/iron_block",
+    "chisel:vents/iron_block"
+  ]
+}

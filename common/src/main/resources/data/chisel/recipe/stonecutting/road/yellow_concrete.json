@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/yellow_concrete",
+  "result": {
+    "id": "chisel:road/yellow_concrete"
+  }
+}

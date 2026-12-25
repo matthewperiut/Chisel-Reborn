@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/light_blue_concrete",
+  "result": {
+    "id": "chisel:chaotic_small/light_blue_concrete"
+  }
+}

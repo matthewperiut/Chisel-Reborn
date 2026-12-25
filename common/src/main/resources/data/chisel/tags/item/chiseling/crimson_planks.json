@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:crimson_planks",
+    "chisel:braid/crimson_planks",
+    "chisel:crude_horizontal/crimson_planks",
+    "chisel:crude_paneling/crimson_planks",
+    "chisel:crude_vertical/crimson_planks",
+    "chisel:encased/crimson_planks",
+    "chisel:encased_large/crimson_planks",
+    "chisel:encased_smooth/crimson_planks",
+    "chisel:large/crimson_planks",
+    "chisel:log_bordered/crimson_planks",
+    "chisel:paneling/crimson_planks",
+    "chisel:shipping_crate/crimson_planks",
+    "chisel:smooth/crimson_planks",
+    "chisel:stacked/crimson_planks",
+    "chisel:vertical/crimson_planks"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/blackstone",
+  "result": {
+    "id": "chisel:pillar/blackstone"
+  }
+}

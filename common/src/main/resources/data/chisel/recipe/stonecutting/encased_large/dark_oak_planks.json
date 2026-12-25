@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/dark_oak_planks",
+  "result": {
+    "id": "chisel:encased_large/dark_oak_planks"
+  }
+}

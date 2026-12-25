@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/cyan_concrete",
+  "result": {
+    "id": "chisel:dent/cyan_concrete"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "values": [
+    "minecraft:redstone_block",
+    "chisel:array/redstone_block",
+    "chisel:braid/redstone_block",
+    "chisel:chaotic_medium/redstone_block",
+    "chisel:chaotic_small/redstone_block",
+    "chisel:circular/redstone_block",
+    "chisel:cracked/redstone_block",
+    "chisel:cracked_bricks/redstone_block",
+    "chisel:dent/redstone_block",
+    "chisel:encased_bricks/redstone_block",
+    "chisel:french/redstone_block",
+    "chisel:jellybean/redstone_block",
+    "chisel:large_tile/redstone_block",
+    "chisel:layer/redstone_block",
+    "chisel:mosaic/redstone_block",
+    "chisel:ornate/redstone_block",
+    "chisel:panel/redstone_block",
+    "chisel:pillar/redstone_block",
+    "chisel:prism/redstone_block",
+    "chisel:road/redstone_block",
+    "chisel:slant/redstone_block",
+    "chisel:small_bricks/redstone_block",
+    "chisel:soft_bricks/redstone_block",
+    "chisel:solid_bricks/redstone_block",
+    "chisel:tiles_medium/redstone_block",
+    "chisel:tiles_small/redstone_block",
+    "chisel:triple_bricks/redstone_block",
+    "chisel:twist/redstone_block"
+  ]
+}

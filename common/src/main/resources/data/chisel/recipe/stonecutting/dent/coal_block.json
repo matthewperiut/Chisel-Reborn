@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/coal_block",
+  "result": {
+    "id": "chisel:dent/coal_block"
+  }
+}

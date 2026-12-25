@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/glowstone",
+  "result": {
+    "id": "chisel:triple_bricks/glowstone"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/white_wool",
+  "result": {
+    "id": "chisel:legacy/white_wool"
+  }
+}

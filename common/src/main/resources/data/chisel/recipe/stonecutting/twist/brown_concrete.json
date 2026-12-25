@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/brown_concrete",
+  "result": {
+    "id": "chisel:twist/brown_concrete"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "values": [
+    "minecraft:nether_bricks",
+    "chisel:mosaic/nether_brick",
+    "chisel:pillar/nether_brick",
+    "chisel:slant/nether_brick"
+  ]
+}

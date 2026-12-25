@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/cherry_planks",
+  "result": {
+    "id": "chisel:log_bordered/cherry_planks"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/cobblestone",
+  "result": {
+    "id": "chisel:raw/cobblestone"
+  }
+}

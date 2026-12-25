@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/pale_oak_planks",
+  "result": {
+    "id": "chisel:vertical/pale_oak_planks"
+  }
+}

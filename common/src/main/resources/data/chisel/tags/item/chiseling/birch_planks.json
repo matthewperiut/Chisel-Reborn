@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:birch_planks",
+    "chisel:braid/birch_planks",
+    "chisel:crude_horizontal/birch_planks",
+    "chisel:crude_paneling/birch_planks",
+    "chisel:crude_vertical/birch_planks",
+    "chisel:encased/birch_planks",
+    "chisel:encased_large/birch_planks",
+    "chisel:encased_smooth/birch_planks",
+    "chisel:large/birch_planks",
+    "chisel:log_bordered/birch_planks",
+    "chisel:paneling/birch_planks",
+    "chisel:shipping_crate/birch_planks",
+    "chisel:smooth/birch_planks",
+    "chisel:stacked/birch_planks",
+    "chisel:vertical/birch_planks"
+  ]
+}
