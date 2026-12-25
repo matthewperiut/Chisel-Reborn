@@ -16,7 +16,10 @@ neoForge {
     version = rootProject.neoforge_version
 
     runs {
-        client { client() }
+        client {
+            client()
+            if (project.hasProperty('quickPlay')) programArguments.addAll('--quickPlaySingleplayer', project.property('quickPlay'))
+        }
         server { server() }
     }
 

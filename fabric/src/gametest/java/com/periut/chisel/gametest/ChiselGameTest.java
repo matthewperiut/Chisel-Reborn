@@ -4,6 +4,8 @@ import com.periut.chisel.Chisel;
 import com.periut.chisel.block.ChiselGroupLookup;
 import com.periut.chisel.gui.ChiselScreenHandler;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import java.util.List;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -16,6 +18,8 @@ import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BundleContents;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.block.Block;
 
 /** Drives the chisel menu the way a client does and checks no block is lost or duplicated. */
 public class ChiselGameTest {
@@ -202,5 +206,22 @@ public class ChiselGameTest {
         check(ChiselGroupLookup.sameGroup(Items.CHERRY_PLANKS,
                 BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("chisel", "braid/cherry_planks"))), "cherry set");
         helper.succeed();
+    }
+
+    @GameTest
+    public void lootConditionsApply(GameTestHelper helper) {
+        ItemStack silk = new ItemStack(Items.DIAMOND_PICKAXE);
+        silk.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
+        check(drops(helper, "array/glowstone", new ItemStack(Items.DIAMOND_PICKAXE)).stream()
+                .allMatch(stack -> stack.is(Items.GLOWSTONE_DUST)), "glowstone without silk touch drops dust");
+        check(drops(helper, "array/glowstone", silk).stream().anyMatch(stack -> !stack.is(Items.GLOWSTONE_DUST)), "silk touch glowstone");
+        check(drops(helper, "bubble/glass", ItemStack.EMPTY).isEmpty(), "glass needs silk touch");
+        check(drops(helper, "bubble/glass", silk).size() == 1, "silk touch glass");
+        helper.succeed();
+    }
+
+    private static List<ItemStack> drops(GameTestHelper helper, String name, ItemStack tool) {
+        Block block = BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("chisel", name));
+        return Block.getDrops(block.defaultBlockState(), helper.getLevel(), helper.absolutePos(BlockPos.ZERO), null, null, tool);
     }
 }
