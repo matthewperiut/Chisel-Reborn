@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:jungle_planks",
+    "chisel:braid/jungle_planks",
+    "chisel:crude_horizontal/jungle_planks",
+    "chisel:crude_paneling/jungle_planks",
+    "chisel:crude_vertical/jungle_planks",
+    "chisel:encased/jungle_planks",
+    "chisel:encased_large/jungle_planks",
+    "chisel:encased_smooth/jungle_planks",
+    "chisel:large/jungle_planks",
+    "chisel:log_bordered/jungle_planks",
+    "chisel:paneling/jungle_planks",
+    "chisel:shipping_crate/jungle_planks",
+    "chisel:smooth/jungle_planks",
+    "chisel:stacked/jungle_planks",
+    "chisel:vertical/jungle_planks"
+  ]
+}

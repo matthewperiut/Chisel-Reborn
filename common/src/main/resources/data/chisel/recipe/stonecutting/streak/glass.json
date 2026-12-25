@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/glass",
+  "result": {
+    "id": "chisel:streak/glass"
+  }
+}

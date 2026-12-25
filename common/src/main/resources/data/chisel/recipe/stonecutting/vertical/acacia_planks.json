@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/acacia_planks",
+  "result": {
+    "id": "chisel:vertical/acacia_planks"
+  }
+}

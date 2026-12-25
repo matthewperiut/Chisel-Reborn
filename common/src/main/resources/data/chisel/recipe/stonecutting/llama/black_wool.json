@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/black_wool",
+  "result": {
+    "id": "chisel:llama/black_wool"
+  }
+}

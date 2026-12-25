@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/spruce_planks",
+  "result": {
+    "id": "chisel:log_bordered/spruce_planks"
+  }
+}

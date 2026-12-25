@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:lapis_block",
+    "chisel:chunky/lapis_block",
+    "chisel:large_tile/lapis_block",
+    "chisel:masonry/lapis_block",
+    "chisel:ornate/lapis_block",
+    "chisel:ornatelayer/lapis_block",
+    "chisel:panel/lapis_block",
+    "chisel:panelclassic/lapis_block",
+    "chisel:smooth/lapis_block",
+    "chisel:zelda/lapis_block"
+  ]
+}

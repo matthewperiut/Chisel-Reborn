@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:diamond_block",
+    "chisel:bismuth/diamond_block",
+    "chisel:cells/diamond_block",
+    "chisel:crushed/diamond_block",
+    "chisel:embossed/diamond_block",
+    "chisel:four/diamond_block",
+    "chisel:fourornate/diamond_block",
+    "chisel:gem/diamond_block",
+    "chisel:ornatelayer/diamond_block",
+    "chisel:simple/diamond_block",
+    "chisel:space/diamond_block",
+    "chisel:spaceblack/diamond_block",
+    "chisel:zelda/diamond_block"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:bamboo_planks",
+    "chisel:braid/bamboo_planks",
+    "chisel:crude_horizontal/bamboo_planks",
+    "chisel:crude_paneling/bamboo_planks",
+    "chisel:crude_vertical/bamboo_planks",
+    "chisel:encased/bamboo_planks",
+    "chisel:encased_large/bamboo_planks",
+    "chisel:encased_smooth/bamboo_planks",
+    "chisel:large/bamboo_planks",
+    "chisel:log_bordered/bamboo_planks",
+    "chisel:paneling/bamboo_planks",
+    "chisel:shipping_crate/bamboo_planks",
+    "chisel:smooth/bamboo_planks",
+    "chisel:stacked/bamboo_planks",
+    "chisel:vertical/bamboo_planks"
+  ]
+}

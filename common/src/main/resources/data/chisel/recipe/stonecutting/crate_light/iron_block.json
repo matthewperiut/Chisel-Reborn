@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/iron_block",
+  "result": {
+    "id": "chisel:crate_light/iron_block"
+  }
+}

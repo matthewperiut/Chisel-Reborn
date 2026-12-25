@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/deepslate",
+  "result": {
+    "id": "chisel:braid/deepslate"
+  }
+}

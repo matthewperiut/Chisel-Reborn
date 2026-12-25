@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/magenta_concrete",
+  "result": {
+    "id": "chisel:cracked/magenta_concrete"
+  }
+}

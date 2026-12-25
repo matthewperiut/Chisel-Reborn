@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/end_stone",
+  "result": {
+    "id": "chisel:jellybean/end_stone"
+  }
+}

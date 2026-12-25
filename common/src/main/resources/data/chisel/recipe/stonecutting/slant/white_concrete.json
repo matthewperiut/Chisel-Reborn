@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/white_concrete",
+  "result": {
+    "id": "chisel:slant/white_concrete"
+  }
+}

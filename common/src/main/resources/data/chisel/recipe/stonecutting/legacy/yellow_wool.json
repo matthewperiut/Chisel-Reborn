@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/yellow_wool",
+  "result": {
+    "id": "chisel:legacy/yellow_wool"
+  }
+}

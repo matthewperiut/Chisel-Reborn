@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:gold_block",
+    "chisel:brick/gold_block",
+    "chisel:cart/gold_block",
+    "chisel:coin_heads/gold_block",
+    "chisel:coin_tails/gold_block",
+    "chisel:crate_dark/gold_block",
+    "chisel:crate_light/gold_block",
+    "chisel:largeingot/gold_block",
+    "chisel:plates/gold_block",
+    "chisel:rivets/gold_block",
+    "chisel:simple/gold_block",
+    "chisel:smallingot/gold_block",
+    "chisel:space/gold_block",
+    "chisel:spaceblack/gold_block",
+    "chisel:star/gold_block"
+  ]
+}

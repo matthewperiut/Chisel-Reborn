@@ -1,0 +1,19 @@
+{
+  "values": [
+    "minecraft:mangrove_planks",
+    "chisel:braid/mangrove_planks",
+    "chisel:crude_horizontal/mangrove_planks",
+    "chisel:crude_paneling/mangrove_planks",
+    "chisel:crude_vertical/mangrove_planks",
+    "chisel:encased/mangrove_planks",
+    "chisel:encased_large/mangrove_planks",
+    "chisel:encased_smooth/mangrove_planks",
+    "chisel:large/mangrove_planks",
+    "chisel:log_bordered/mangrove_planks",
+    "chisel:paneling/mangrove_planks",
+    "chisel:shipping_crate/mangrove_planks",
+    "chisel:smooth/mangrove_planks",
+    "chisel:stacked/mangrove_planks",
+    "chisel:vertical/mangrove_planks"
+  ]
+}

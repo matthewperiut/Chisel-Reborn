@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "#chisel:chiseling/purple_concrete",
+  "result": {
+    "id": "chisel:small_bricks/purple_concrete"
+  }
+}
