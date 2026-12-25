@@ -29,6 +29,8 @@ neoForge {
 
 dependencies {
     implementation "maven.modrinth:cryonicconfig:neoforge-${rootProject.minecraft_version}-${rootProject.cryonic_version}"
+    // Only for dev runs: draws the connected textures.
+    runtimeOnly "maven.modrinth:athena-ctm:${rootProject.athena_neoforge_id}"
 }
 
 // Share the loader-agnostic 'common' source. EMI/REI integrations are disabled for now.

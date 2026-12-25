@@ -13,13 +13,10 @@ Adds New Blocks!
 '''
 logoFile = "assets/chisel/icon.png"
 
-[[mixins]]
-config = "chisel.mixins.json"
-
 [[dependencies.chisel]]
 modId="minecraft"
 type="required"
-versionRange="[26.3,)"
+versionRange="[26.4,26.5)"
 
 [[dependencies.chisel]]
 modId="neoforge"
@@ -30,3 +27,9 @@ versionRange="[0,)"
 modId="cryonicconfig"
 type="required"
 versionRange="[0,)"
+
+[[dependencies.chisel]]
+modId="athena"
+type="optional"
+versionRange="[0,)"
+side="CLIENT"
