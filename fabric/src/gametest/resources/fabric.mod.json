@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "chisel-gametest",
+  "version": "1",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.periut.chisel.gametest.ChiselGameTest"],
+    "fabric-client-gametest": ["com.periut.chisel.gametest.ChiselClientGameTest"]
+  }
+}

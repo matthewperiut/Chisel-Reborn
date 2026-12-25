@@ -62,8 +62,10 @@ jobs:
           dependencies: |
             fabric-api(required)
             cryonicconfig(required)
+            athena-ctm(required){modrinth:b1ZV3DIJ}{curseforge:841890}
 
-          version-resolver: latest # Defaults to selecting the latest compatible version of Minecraft, using the tag from the fabric.mod.json
+          game-versions: |
+            26.1.2
 
       - name: Upload neoforge artifacts
         uses: Kir-Antipov/mc-publish@v3.3
@@ -89,5 +91,7 @@ jobs:
 
           dependencies: |
             cryonicconfig(required)
+            athena-ctm(required){modrinth:b1ZV3DIJ}{curseforge:841890}
 
-          version-resolver: latest # Defaults to selecting the latest compatible version of Minecraft, using the tag from the fabric.mod.json
+          game-versions: |
+            26.1.2

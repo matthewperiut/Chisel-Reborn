@@ -3,14 +3,12 @@ package com.periut.chisel.item;
 import com.periut.chisel.Chisel;
 import com.periut.chisel.block.ChiselGroupLookup;
 import com.periut.chisel.gui.ChiselScreenHandler;
-import com.periut.chisel.inventory.InventoryUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -73,13 +71,7 @@ public class ChiselItem extends BundleItem implements MenuProvider
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory inv, Player player)
     {
-        //ComponentMap nbt = player.getHandItems().iterator().next().getComponents();
-        ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
-        BundleContents bundleContentsComponent = stack.getOrDefault(DataComponents.BUNDLE_CONTENTS, new BundleContents(new ArrayList<>()));
-        assert bundleContentsComponent != null;
-        Container chiselInv = InventoryUtil.createInventory(bundleContentsComponent);
-        return new ChiselScreenHandler(syncId, inv, chiselInv, bundleContentsComponent);
-        //return new ChiselDescription(syncId, inv, ScreenHandlerContext.create(player.world, player.getBlockPos()));
+        return new ChiselScreenHandler(syncId, inv);
     }
 
     @Override
@@ -156,24 +148,11 @@ public class ChiselItem extends BundleItem implements MenuProvider
                 return false;
             }
 
-            Identifier blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-            Identifier inInventory = BuiltInRegistries.ITEM.getKey(itemStack.getItem());
-
-            String[] compare = new String[2];
-
-            String[] temp;
-            temp = inInventory.getPath().split("/");
-            compare[0] = temp[temp.length-1];
-            temp = blockId.getPath().split("/");
-            compare[1] = temp[temp.length-1];
-
-            if (compare[1].contains("stairs")) {
-                return false;
-            }
-
-            if(compare[0].contains(compare[1]) || compare[1].contains(compare[0]))
+            // Only convert between members of the same chisel group, never by similar-looking names.
+            if (itemStack.getItem() instanceof BlockItem replacement
+                    && ChiselGroupLookup.sameGroup(state.getBlock().asItem(), replacement))
             {
-                world.setBlockAndUpdate(pos, BuiltInRegistries.BLOCK.getValue(inInventory).defaultBlockState());
+                world.setBlockAndUpdate(pos, replacement.getBlock().withPropertiesOf(state));
                 chiselSound(world, pos);
             }
         }
