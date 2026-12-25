@@ -59,14 +59,13 @@ jobs:
 
           loaders: fabric quilt
 
-          # CTM Reborn provides the connected texture models the blockstates in this mod are written
-          # against. The ids are repository variables so they can be changed without touching this file.
           dependencies: |
             fabric-api(required)
             cryonicconfig(required)
-            ctm-reborn(required){modrinth:${{ vars.CTM_REBORN_MODRINTH_ID }}}{curseforge:${{ vars.CTM_REBORN_CURSEFORGE_ID }}}
+            athena-ctm(required){modrinth:b1ZV3DIJ}{curseforge:841890}
 
-          version-resolver: latest # Defaults to selecting the latest compatible version of Minecraft, using the tag from the fabric.mod.json
+          game-versions: |
+            26.3
 
       - name: Upload neoforge artifacts
         uses: Kir-Antipov/mc-publish@v3.3
@@ -92,6 +91,7 @@ jobs:
 
           dependencies: |
             cryonicconfig(required)
-            ctm-reborn(required){modrinth:${{ vars.CTM_REBORN_MODRINTH_ID }}}{curseforge:${{ vars.CTM_REBORN_CURSEFORGE_ID }}}
+            athena-ctm(required){modrinth:b1ZV3DIJ}{curseforge:841890}
 
-          version-resolver: latest # Defaults to selecting the latest compatible version of Minecraft, using the tag from the fabric.mod.json
+          game-versions: |
+            26.3

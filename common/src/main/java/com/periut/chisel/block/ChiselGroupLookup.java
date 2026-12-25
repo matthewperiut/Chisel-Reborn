@@ -68,6 +68,13 @@ public class ChiselGroupLookup {
         return null;
     }
 
+    /** True if some chisel group holds both items, i.e. one can be chiseled into the other. */
+    public static boolean sameGroup(Item first, Item second) {
+        Identifier a = BuiltInRegistries.ITEM.getKey(first);
+        Identifier b = BuiltInRegistries.ITEM.getKey(second);
+        return CHISEL_GROUPS.values().stream().anyMatch(group -> group.containsItem(a) && group.containsItem(b));
+    }
+
     public static List<Item> getBlocksInGroup(String name) {
         ChiselGroup group = CHISEL_GROUPS.get(name);
         if (group != null) {

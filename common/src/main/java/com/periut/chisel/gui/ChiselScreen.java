@@ -3,17 +3,19 @@ package com.periut.chisel.gui;
 import com.periut.chisel.Chisel;
 import com.periut.cryonicconfig.CryonicConfig;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-public class ChiselScreen extends AbstractContainerScreen<AbstractContainerMenu> {
+public class ChiselScreen extends AbstractContainerScreen<ChiselScreenHandler> {
     private final boolean compactTexture;
+    private Button previousPage;
+    private Button nextPage;
     public static final Identifier OLD_TEXTURE = Identifier.fromNamespaceAndPath(Chisel.MOD_ID, "textures/chiselfabricgui.png");
     public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(Chisel.MOD_ID, "textures/chisel2gui.png");
     public static final int OLD_TEXTURE_WIDTH = 194;
@@ -21,7 +23,7 @@ public class ChiselScreen extends AbstractContainerScreen<AbstractContainerMenu>
     public static final int TEXTURE_WIDTH = 248;
     public static final int TEXTURE_HEIGHT = 202;
 
-    public ChiselScreen(AbstractContainerMenu handler, Inventory inventory, Component title) {
+    public ChiselScreen(ChiselScreenHandler handler, Inventory inventory, Component title) {
         // MC 26.1: imageWidth/imageHeight are final and must be passed to the super constructor.
         super(handler, inventory, title,
                 isCompact() ? OLD_TEXTURE_WIDTH : TEXTURE_WIDTH,
@@ -55,11 +57,49 @@ public class ChiselScreen extends AbstractContainerScreen<AbstractContainerMenu>
         if (compactTexture) {
             titleLabelX = (imageWidth - font.width(title)) / 2;
         }
+        int y = topPos + (compactTexture ? 2 : 90);
+        previousPage = addRenderableWidget(Button.builder(Component.literal("<"), b -> turnPage(0))
+                .bounds(leftPos + (compactTexture ? imageWidth - 34 : 14), y, 12, 12).build());
+        nextPage = addRenderableWidget(Button.builder(Component.literal(">"), b -> turnPage(1))
+                .bounds(leftPos + (compactTexture ? imageWidth - 20 : 40), y, 12, 12).build());
+        showPageButtons();
+    }
+
+    @Override
+    protected void containerTick() {
+        showPageButtons();
+    }
+
+    private void showPageButtons() {
+        boolean paged = menu.pageCount() > 1;
+        previousPage.visible = paged;
+        nextPage.visible = paged;
+    }
+
+    private void turnPage(int button) {
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (scrollY != 0 && menu.pageCount() > 1) {
+            turnPage(scrollY > 0 ? 0 : 1);
+            return true;
+        }
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
-        extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, 4210752, false);
+        extractor.text(font, title, titleLabelX, titleLabelY, 0xFF404040, false);
+        if (menu.pageCount() > 1) {
+            String label = (menu.page() + 1) + "/" + menu.pageCount();
+            if (compactTexture) {
+                extractor.text(font, label, imageWidth - 38 - font.width(label), 5, 0xFF404040, false);
+            } else {
+                extractor.text(font, label, 33 - font.width(label) / 2, 105, 0xFF404040, false);
+            }
+        }
     }
 
     @Override
