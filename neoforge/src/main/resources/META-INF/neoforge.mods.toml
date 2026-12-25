@@ -11,7 +11,7 @@ authors = ["Slaincow", "KnowYourKnot", "Original Creator: AUTOMATIC_MAIDEN"]
 description = '''
 Adds New Blocks!
 '''
-logoFile = "assets/chisel/icon.png"
+iconFile = "assets/chisel/icon.png"
 
 [[dependencies.chisel]]
 modId="minecraft"
