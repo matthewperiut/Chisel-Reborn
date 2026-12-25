@@ -9,11 +9,9 @@
           "name": "chisel:chaotic_bricks/light_blue_concrete"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

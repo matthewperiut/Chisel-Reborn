@@ -9,11 +9,9 @@
           "name": "chisel:chaotic_small/cyan_concrete"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }
