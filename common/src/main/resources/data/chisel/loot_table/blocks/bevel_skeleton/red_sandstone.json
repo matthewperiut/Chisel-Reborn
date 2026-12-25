@@ -9,11 +9,9 @@
           "name": "chisel:bevel_skeleton/red_sandstone"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }
