@@ -1,205 +1,260 @@
 package com.periut.chisel.gui;
 
 import com.periut.chisel.Chisel;
-import com.periut.chisel.inventory.ChiselInventory;
-import com.periut.chisel.inventory.InventoryUtil;
+import com.periut.chisel.block.ChiselGroupLookup;
 import com.periut.chisel.item.ChiselItem;
 import com.periut.cryonicconfig.CryonicConfig;
+import com.periut.chisel.inventory.InventoryUtil;
+import java.util.List;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.inventory.Inventory;
+import net.minecraft.inventory.SimpleInventory;
+import net.minecraft.item.BlockItem;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.screen.Property;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
 
-import java.time.LocalTime;
-
+/**
+ * Slot 0 holds the player's blocks. Slots 1-60 only preview the variants of slot 0; taking from one
+ * converts that many blocks. The blocks are written to the chisel after every change, so the
+ * item is never out of date, no matter how the menu ends.
+ */
 public class ChiselScreenHandler extends ScreenHandler {
-    boolean compactTexture;
-    private final ChiselInventory inventory;
-    LocalTime currentTime = LocalTime.now();
+    public static final int PAGE_SIZE = 60;
+    private static final int CHISEL_SLOTS = 1 + PAGE_SIZE;
+    // SimpleInventory silently cuts stacks to 64. The input slot refuses more, so stack size mods keep the rest.
+    private static final int INPUT_CAP = 64;
+
+    private final SimpleInventory inventory = new SimpleInventory(CHISEL_SLOTS);
+    private final Property page = Property.create();
+    private final PlayerEntity player;
+    private final ItemStack chisel;
 
     public ChiselScreenHandler(int syncId, PlayerInventory playerInventory) {
-        this(syncId, playerInventory, new ChiselInventory());
-    }
-
-    public ChiselScreenHandler(int syncId, PlayerInventory playerInventory, Inventory inventory) {
-        this(syncId, playerInventory, inventory, new NbtCompound());
-    }
-
-    public ChiselScreenHandler(int syncId, PlayerInventory playerInventory, Inventory inventory, NbtCompound compound) {
         super(Chisel.CHISEL_SCREEN_HANDLER.get(), syncId);
-        compactTexture = CryonicConfig.getConfig("chisel").getBoolean("compact_chisel_gui", false);
-        checkSize(inventory, 61);
-        this.inventory = (ChiselInventory) inventory;
+        this.player = playerInventory.player;
+        this.chisel = player.getMainHandStack();
+        addProperty(page);
 
-        if (compactTexture) {
-            // input slot
-            this.addSlot(new Slot(inventory, 0, 8, 145));
+        NbtCompound stored = chisel.getNbt();
+        if (stored != null && !stored.getList("Items", 10).isEmpty()) {
+            inventory.setStack(0, ItemStack.fromNbt(stored.getList("Items", 10).getCompound(0)));
+        }
 
-            // output slots
-            for (int x = 0; x < 10; x++) {
-                for (int y = 0; y < 6; y++) {
-                    this.addSlot(new SlotChiselOutput(inventory, 1 + x + 10 * y, 62 + 18 * x - 54, 8 + 18 * y + 7));
-                }
-            }
-
-            // inv
-            for (int x = 0; x < 9; x++) {
-                for (int y = 0; y < 3; y++) {
-                    this.addSlot(new Slot(playerInventory, 9 + x + 9 * y, 71 + 18 * x - 45, 120 + 18 * y + 7));
-                }
-            }
-
-            // hotbar
-            for (int x = 0; x < 9; x++) {
-                this.addSlot(new Slot(playerInventory, x, 71 + 18 * x - 45, 178 + 7));
-            }
-        } else {
-            // input slot
-            this.addSlot(((BigSlot)new Slot(inventory, 0, 24, 24)).setBigSlot(true));
-
-            // output slots
-            for (int x = 0; x < 10; x++) {
-                for (int y = 0; y < 6; y++) {
-                    this.addSlot(new SlotChiselOutput(inventory, 1 + x + 10 * y, 62 + 18 * x, 8 + 18 * y));
-                }
-            }
-
-            // inv
-            for (int x = 0; x < 9; x++) {
-                for (int y = 0; y < 3; y++) {
-                    this.addSlot(new Slot(playerInventory, 9 + x + 9 * y, 71 + 18 * x, 120 + 18 * y));
-                }
-            }
-
-            // hotbar
-            for (int x = 0; x < 9; x++) {
-                this.addSlot(new Slot(playerInventory, x, 71 + 18 * x, 178));
+        boolean compact = CryonicConfig.getConfig("chisel").getBoolean("compact_chisel_gui", false);
+        addSlot(compact ? new SlotChiselInput(inventory, 8, 145)
+                : ((BigSlot) new SlotChiselInput(inventory, 24, 24)).setBigSlot(true));
+        for (int x = 0; x < 10; x++) {
+            for (int y = 0; y < 6; y++) {
+                addSlot(new SlotChiselOutput(inventory, 1 + x + 10 * y,
+                        compact ? 8 + 18 * x : 62 + 18 * x, compact ? 15 + 18 * y : 8 + 18 * y));
             }
         }
+        int left = compact ? 26 : 71;
+        for (int x = 0; x < 9; x++) {
+            for (int y = 0; y < 3; y++) {
+                addSlot(new Slot(playerInventory, 9 + x + 9 * y, left + 18 * x, (compact ? 127 : 120) + 18 * y));
+            }
+        }
+        for (int x = 0; x < 9; x++) {
+            addSlot(new Slot(playerInventory, x, left + 18 * x, compact ? 185 : 178));
+        }
+
+        populate();
     }
 
     @Override
     public boolean canUse(PlayerEntity player) {
+        // Close as soon as the chisel this menu belongs to leaves the hand, however that happened.
+        return player.getWorld().isClient || (player.getMainHandStack() == chisel && chisel.getItem() instanceof ChiselItem);
+    }
+
+    @Override
+    public boolean canInsertIntoSlot(ItemStack stack, Slot slot) {
+        return !(slot instanceof SlotChiselOutput);
+    }
+
+    @Override
+    public void onSlotClick(int slotIndex, int button, SlotActionType action, PlayerEntity player) {
+        if (movesChisel(slotIndex, button, action)) {
+            return;
+        }
+        boolean output = slotIndex >= 1 && slotIndex < CHISEL_SLOTS
+                && action != SlotActionType.QUICK_CRAFT && action != SlotActionType.PICKUP_ALL && action != SlotActionType.CLONE;
+        ItemStack before = inventory.getStack(0).copy();
+        if (output) {
+            takeOutput(slots.get(slotIndex).getStack().getItem(), button, action, player);
+        } else {
+            super.onSlotClick(slotIndex, button, action, player);
+        }
+        sync();
+        if (output && !ItemStack.areEqual(before, inventory.getStack(0))) {
+            ChiselItem.chiselSound(player.getWorld(), player.getBlockPos());
+        }
+    }
+
+    private boolean movesChisel(int slotIndex, int button, SlotActionType action) {
+        if (slotIndex >= 0 && slotIndex < slots.size() && slots.get(slotIndex).getStack().getItem() instanceof ChiselItem) {
+            return true;
+        }
+        boolean swapKey = action == SlotActionType.SWAP && (button >= 0 && button < 9 || button == PlayerInventory.OFF_HAND_SLOT);
+        return swapKey && player.getInventory().getStack(button).getItem() instanceof ChiselItem;
+    }
+
+    private void takeOutput(Item item, int button, SlotActionType action, PlayerEntity player) {
+        int available = inventory.getStack(0).getCount();
+        ItemStack variant = new ItemStack(item);
+        if (variant.isEmpty() || available == 0) {
+            return;
+        }
+        int max = variant.getMaxCount();
+        switch (action) {
+            case PICKUP -> {
+                ItemStack carried = getCursorStack();
+                int wanted = button == 1 ? (available + 1) / 2 : available;
+                if (carried.isEmpty()) {
+                    setCursorStack(variant.copyWithCount(takeInput(Math.min(wanted, max))));
+                } else if (ItemStack.canCombine(carried, variant)) {
+                    carried.increment(takeInput(Math.min(wanted, max - carried.getCount())));
+                }
+            }
+            case QUICK_MOVE -> {
+                ItemStack moving = variant.copyWithCount(available);
+                insertItem(moving, CHISEL_SLOTS, slots.size(), true);
+                takeInput(available - moving.getCount());
+            }
+            case SWAP -> {
+                if (player.getInventory().getStack(button).isEmpty()) {
+                    player.getInventory().setStack(button, variant.copyWithCount(takeInput(max)));
+                }
+            }
+            case THROW -> {
+                if (getCursorStack().isEmpty()) {
+                    player.dropItem(variant.copyWithCount(takeInput(button == 0 ? 1 : max)), true);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    private int takeInput(int amount) {
+        ItemStack stack = inventory.getStack(0);
+        int taken = Math.max(0, Math.min(amount, stack.getCount()));
+        stack.decrement(taken);
+        return taken;
+    }
+
+    // Shift click on the input or the player inventory. Outputs are handled in onSlotClick().
+    @Override
+    public ItemStack quickMove(PlayerEntity player, int index) {
+        if (index >= 1 && index < CHISEL_SLOTS) {
+            return ItemStack.EMPTY;
+        }
+        Slot slot = slots.get(index);
+        ItemStack stack = slot.getStack();
+        if (stack.isEmpty() || stack.getItem() instanceof ChiselItem) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack original = stack.copy();
+        boolean moved;
+        if (index == 0) {
+            moved = insertItem(stack, CHISEL_SLOTS, slots.size(), true);
+        } else {
+            int room = Math.max(0, INPUT_CAP - inventory.getStack(0).getCount());
+            ItemStack part = stack.split(room);
+            int offered = part.getCount();
+            insertItem(part, 0, 1, false);
+            moved = part.getCount() < offered;
+            stack.increment(part.getCount());
+        }
+        if (!moved) {
+            return ItemStack.EMPTY;
+        }
+        if (stack.isEmpty()) {
+            slot.setStack(ItemStack.EMPTY);
+        } else {
+            slot.markDirty();
+        }
+        return original;
+    }
+
+    @Override
+    public boolean onButtonClick(PlayerEntity player, int button) {
+        int pages = pageCount();
+        if (pages < 2 || button < 0 || button > 1) {
+            return false;
+        }
+        page.set(Math.floorMod(page.get() + (button == 0 ? -1 : 1), pages));
+        populate();
         return true;
     }
 
-    // Shift + Player Inv Slot
-    @Override
-    public ItemStack quickMove(PlayerEntity player, int invSlot) {
-        ItemStack newStack = ItemStack.EMPTY;
-        Slot slot = this.slots.get(invSlot);
-        if (slot != null && slot.hasStack()) {
-            ItemStack originalStack = slot.getStack(); // stack in slot clicked
-            newStack = originalStack.copy();
-            if (originalStack.getItem().equals(Chisel.chiselSupplier.get())) {
-                return ItemStack.EMPTY;
-            }
-            if (invSlot < this.inventory.size()) {
-                // slot clicked was in chisel inv
-                if (invSlot != 0) {
-                    if (this.slots.get(0).hasStack()) {
-                        int count = this.slots.get(0).getStack().getCount();
-                        if (count > 0 && count <= 99) {
-                            originalStack.setCount(count);
-                        }
-                    }
-                    ChiselItem.chiselSound(player.getWorld(), player.getBlockPos());
-                }
-                if (!this.insertItem(originalStack, this.inventory.size(), this.slots.size(), true)) {
-                    this.inventory.refresh(this.slots.get(0).getStack().getItem());
-                    return ItemStack.EMPTY;
-                } else {
-                    this.inventory.clear();
-                }
+    public int page() {
+        return page.get();
+    }
 
-            } else if (!this.insertItem(originalStack, 0, 1, false)) {
-                // slot clicked was not in chisel inv
-                return ItemStack.EMPTY;
-            }
+    public int pageCount() {
+        return Math.max(1, (variants().size() + PAGE_SIZE - 1) / PAGE_SIZE);
+    }
 
-            if (originalStack.isEmpty()) {
-                slot.setStack(ItemStack.EMPTY);
-            } else {
-                slot.markDirty();
-            }
+    private List<Item> variants() {
+        Item item = inventory.getStack(0).getItem();
+        return item instanceof BlockItem ? ChiselGroupLookup.getBlocksInGroup(item) : List.of();
+    }
+
+    private void populate() {
+        List<Item> variants = variants();
+        if (page.get() * PAGE_SIZE >= variants.size()) {
+            page.set(0);
         }
-        return newStack;
+        int count = inventory.getStack(0).getCount();
+        for (int i = 0; i < PAGE_SIZE; i++) {
+            int index = page.get() * PAGE_SIZE + i;
+            inventory.setStack(1 + i, index < variants.size() ? new ItemStack(variants.get(index), count) : ItemStack.EMPTY);
+        }
+    }
+
+    private void sync() {
+        populate();
+        save();
+    }
+
+    private void save() {
+        if (chisel.getItem() instanceof ChiselItem) {
+            chisel.getOrCreateNbt().copyFrom(InventoryUtil.createCompound(inventory));
+        }
     }
 
     @Override
     public void onClosed(PlayerEntity player) {
         super.onClosed(player);
-        ItemStack hand = player.getHandItems().iterator().next();
-        if (!hand.isOf(Chisel.chiselSupplier.get()))
-        {
-            ItemStack chiselStack = ItemStack.EMPTY;
-            int chiselSlot = -1;
-
-            // Find the chisel in inventory
-            for (int i = 0; i < player.getInventory().size(); i++)
-            {
-                if(player.getInventory().getStack(i).isOf(Chisel.chiselSupplier.get()))
-                {
-                    chiselStack = player.getInventory().getStack(i);
-                    chiselSlot = i;
-                    break; // Stop at the first chisel found
-                }
-            }
-            // Return the chisel to the actually-held slot (selectedSlot) instead of
-            // always clobbering hotbar slot 0. Remove it from its old slot first so
-            // the same stack isn't referenced from two slots, and move the item that
-            // is currently held into the chisel's old slot so nothing is destroyed.
-            if (chiselSlot >= 0)
-            {
-                int held = player.getInventory().selectedSlot;
-                ItemStack displaced = player.getInventory().getStack(held);
-                player.getInventory().removeStack(chiselSlot);
-                player.getInventory().setStack(held, chiselStack);
-                player.getInventory().setStack(chiselSlot, displaced);
-                hand = chiselStack;
-            }
-        }
-        hand.getOrCreateNbt().copyFrom(InventoryUtil.createCompound(inventory));
+        sync();
     }
 
-    @Override
-    public void onSlotClick(int i, int j, SlotActionType actionType, PlayerEntity playerEntity) {
-        if (i >= 0 && i < this.slots.size()) {
-            Slot slot = this.slots.get(i);
-            if (slot.getStack().getItem() instanceof ChiselItem) {
-                return;
-            }
-        }
-        super.onSlotClick(i, j, actionType, playerEntity);
-    }
-
-    private static class SlotChiselOutput extends Slot {
-        public SlotChiselOutput(Inventory inventory, int index, int x, int y) {
-            super(inventory, index, x, y);
+    public static class SlotChiselInput extends Slot {
+        SlotChiselInput(SimpleInventory inventory, int x, int y) {
+            super(inventory, 0, x, y);
         }
 
         @Override
-        public void onTakeItem(PlayerEntity player, ItemStack stack) {
-            this.inventory.clear();
-            super.onTakeItem(player, stack);
+        public int getMaxItemCount() {
+            return INPUT_CAP;
+        }
+    }
+
+    private static class SlotChiselOutput extends Slot {
+        SlotChiselOutput(SimpleInventory inventory, int index, int x, int y) {
+            super(inventory, index, x, y);
         }
 
         @Override
         public boolean canInsert(ItemStack stack) {
             return false;
         }
-
-        @Override
-        public int getMaxItemCount() {
-            return 64;
-        }
-
-
-
     }
-
 }

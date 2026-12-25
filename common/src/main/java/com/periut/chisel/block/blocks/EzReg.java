@@ -61,6 +61,8 @@ public class EzReg
             blockSupplier = BLOCKS.register(block_id, () -> new RedstoneBlock(AbstractBlock.Settings.copy(baseBlock)));
         else if (pillar)
             blockSupplier = BLOCKS.register(block_id, () -> new PillarBlock(AbstractBlock.Settings.copy(baseBlock)));
+        else if (group.equals("glass") || group.equals("ice"))
+            blockSupplier = BLOCKS.register(block_id, () -> new GlassBlock(AbstractBlock.Settings.copy(baseBlock)));
         else
             blockSupplier = BLOCKS.register(block_id, () -> new Block(AbstractBlock.Settings.copy(baseBlock)));
 

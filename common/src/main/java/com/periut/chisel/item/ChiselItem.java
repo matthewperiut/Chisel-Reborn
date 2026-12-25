@@ -3,7 +3,6 @@ package com.periut.chisel.item;
 import com.periut.chisel.Chisel;
 import com.periut.chisel.block.ChiselGroupLookup;
 import com.periut.chisel.gui.ChiselScreenHandler;
-import com.periut.chisel.inventory.InventoryUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.client.item.TooltipContext;
 import net.minecraft.entity.player.PlayerEntity;
@@ -72,10 +71,7 @@ public class ChiselItem extends BundleItem implements NamedScreenHandlerFactory
     @Override
     public ScreenHandler createMenu(int syncId, PlayerInventory inv, PlayerEntity player)
     {
-        NbtCompound nbt = player.getHandItems().iterator().next().getOrCreateNbt();
-        Inventory chiselInv = InventoryUtil.createInventory(nbt);
-        return new ChiselScreenHandler(syncId, inv, chiselInv, nbt);
-        //return new ChiselDescription(syncId, inv, ScreenHandlerContext.create(player.world, player.getBlockPos()));
+        return new ChiselScreenHandler(syncId, inv);
     }
 
     @Override
@@ -118,36 +114,20 @@ public class ChiselItem extends BundleItem implements NamedScreenHandlerFactory
             NbtCompound nbtCompound2 = nbtList.getCompound(0);
             ItemStack itemStack = ItemStack.fromNbt(nbtCompound2);
 
-            Identifier blockId = Registries.BLOCK.getId(state.getBlock());
-            Identifier inInventory = Registries.ITEM.getId(itemStack.getItem());
-
-            if (inInventory == Registries.ITEM.getId(Items.AIR))
+            if (itemStack.isEmpty())
             {
                 List<Item> items = ChiselGroupLookup.getBlocksInGroup(state.getBlock().asItem());
-                if(!items.isEmpty())
+                if (items.isEmpty())
                 {
-                    inInventory = Registries.ITEM.getId(items.get(world.random.nextInt(items.size())));
-                    world.setBlockState(pos, Registries.BLOCK.get(inInventory).getDefaultState());
-                    nbtCompound.putLong("time",world.getTime());
-                    chiselSound(world, pos);
+                    return false;
                 }
+                itemStack = new ItemStack(items.get(world.random.nextInt(items.size())));
             }
 
-            String[] compare = new String[2];
-
-            String[] temp;
-            temp = inInventory.getPath().split("/");
-            compare[0] = temp[temp.length-1];
-            temp = blockId.getPath().split("/");
-            compare[1] = temp[temp.length-1];
-
-            if (compare[1].contains("stairs")) {
-                return false;
-            }
-
-            if(compare[0].contains(compare[1]) || compare[1].contains(compare[0]))
+            if (itemStack.getItem() instanceof BlockItem replacement
+                    && ChiselGroupLookup.sameGroup(state.getBlock().asItem(), replacement))
             {
-                world.setBlockState(pos, Registries.BLOCK.get(inInventory).getDefaultState());
+                world.setBlockState(pos, replacement.getBlock().getStateWithProperties(state));
                 nbtCompound.putLong("time",world.getTime());
                 chiselSound(world, pos);
             }

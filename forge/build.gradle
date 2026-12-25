@@ -33,6 +33,7 @@ configurations {
 
 dependencies {
     forge "net.minecraftforge:forge:$rootProject.forge_version"
+    modLocalRuntime "maven.modrinth:athena-ctm:DULOQFj7" // Athena 3.1.2
     modApi "dev.architectury:architectury-forge:${rootProject.architectury_version}"
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }

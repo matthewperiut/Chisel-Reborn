@@ -26,6 +26,7 @@ configurations {
 
 dependencies {
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    modLocalRuntime "maven.modrinth:athena-ctm:mXJWSwbJ" // Athena 3.1.2
 
     // Fabric API. This is technically optional, but you probably want it anyway.
     modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
@@ -51,3 +52,24 @@ shadowJar {
 remapJar {
     inputFile.set shadowJar.archiveFile
 }
+
+// ./gradlew :fabric:runGametest drives the chisel menu and checks nothing is lost or duplicated.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    runs {
+        gametest {
+            server()
+            source sourceSets.gametest
+            vmArg '-Dfabric-api.gametest'
+            runDir 'build/gametest'
+        }
+    }
+}
+
+test.dependsOn runGametest

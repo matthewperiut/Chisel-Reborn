@@ -69,6 +69,13 @@ public class ChiselGroupLookup {
         return null;
     }
 
+    // Whether a block may be chiseled into another. Block names alone are no guide: "stone" is in "redstone".
+    public static boolean sameGroup(Item from, Item to) {
+        Identifier fromId = Registries.ITEM.getId(from);
+        Identifier toId = Registries.ITEM.getId(to);
+        return CHISEL_GROUPS.values().stream().anyMatch(group -> group.containsItem(fromId) && group.containsItem(toId));
+    }
+
     public static List<Item> getBlocksInGroup(String name) {
         ChiselGroup group = CHISEL_GROUPS.get(name);
         if (group != null) {
