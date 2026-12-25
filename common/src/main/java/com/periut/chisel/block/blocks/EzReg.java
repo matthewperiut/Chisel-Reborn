@@ -40,6 +40,12 @@ public class EzReg
         if (name.toLowerCase().contains("quartz"))
             quartz = true;
 
+        boolean glass = group.equals("glass");
+        if (glass)
+            Chisel.transparentBlocks.add(name);
+        else if (group.equals("ice"))
+            Chisel.translucentBlocks.add(name);
+
         String[] individual = name.split("/", 2);
         Identifier baseBlockIdentifier = Identifier.of("minecraft",individual[1]);
         ChiselGroupLookup.addItemToGroup(individual[1], baseBlockIdentifier);
@@ -54,6 +60,8 @@ public class EzReg
             blockSupplier = RegistryHelper.register(Registries.BLOCK, block_id, () -> new RedstoneBlock(AbstractBlock.Settings.copy(baseBlock).registryKey(block_key)));
         else if (pillar)
             blockSupplier = RegistryHelper.register(Registries.BLOCK, block_id, () -> new PillarBlock(AbstractBlock.Settings.copy(baseBlock).registryKey(block_key)));
+        else if (glass)
+            blockSupplier = RegistryHelper.register(Registries.BLOCK, block_id, () -> new TransparentBlock(AbstractBlock.Settings.copy(baseBlock).registryKey(block_key)));
         else
             blockSupplier = RegistryHelper.register(Registries.BLOCK, block_id, () -> new Block(AbstractBlock.Settings.copy(baseBlock).registryKey(block_key)));
 

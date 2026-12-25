@@ -50,3 +50,12 @@ shadowJar {
 remapJar {
     inputFile.set shadowJar.archiveFile
 }
+
+// ./gradlew :fabric:runGameTest drives the chisel menu and checks nothing is lost or duplicated.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'chisel-gametest'
+        eula = true
+    }
+}
