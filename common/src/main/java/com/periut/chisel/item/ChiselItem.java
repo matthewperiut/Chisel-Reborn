@@ -3,7 +3,6 @@ package com.periut.chisel.item;
 import com.periut.chisel.Chisel;
 import com.periut.chisel.block.ChiselGroupLookup;
 import com.periut.chisel.gui.ChiselScreenHandler;
-import com.periut.chisel.inventory.InventoryUtil;
 import net.minecraft.block.BlockState;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.component.type.BundleContentsComponent;
@@ -72,13 +71,7 @@ public class ChiselItem extends BundleItem implements NamedScreenHandlerFactory
     @Override
     public ScreenHandler createMenu(int syncId, PlayerInventory inv, PlayerEntity player)
     {
-        //ComponentMap nbt = player.getHandItems().iterator().next().getComponents();
-        ItemStack stack = player.getHandItems().iterator().next();
-        BundleContentsComponent bundleContentsComponent = stack.getOrDefault(DataComponentTypes.BUNDLE_CONTENTS, new BundleContentsComponent(new ArrayList<>()));
-        assert bundleContentsComponent != null;
-        Inventory chiselInv = InventoryUtil.createInventory(bundleContentsComponent);
-        return new ChiselScreenHandler(syncId, inv, chiselInv, bundleContentsComponent);
-        //return new ChiselDescription(syncId, inv, ScreenHandlerContext.create(player.world, player.getBlockPos()));
+        return new ChiselScreenHandler(syncId, inv);
     }
 
     @Override
@@ -153,24 +146,10 @@ public class ChiselItem extends BundleItem implements NamedScreenHandlerFactory
                 return false;
             }
 
-            Identifier blockId = Registries.BLOCK.getId(state.getBlock());
-            Identifier inInventory = Registries.ITEM.getId(itemStack.getItem());
-
-            String[] compare = new String[2];
-
-            String[] temp;
-            temp = inInventory.getPath().split("/");
-            compare[0] = temp[temp.length-1];
-            temp = blockId.getPath().split("/");
-            compare[1] = temp[temp.length-1];
-
-            if (compare[1].contains("stairs")) {
-                return false;
-            }
-
-            if(compare[0].contains(compare[1]) || compare[1].contains(compare[0]))
+            if (itemStack.getItem() instanceof BlockItem replacement
+                    && ChiselGroupLookup.sameGroup(state.getBlock().asItem(), replacement))
             {
-                world.setBlockState(pos, Registries.BLOCK.get(inInventory).getDefaultState());
+                world.setBlockState(pos, replacement.getBlock().getStateWithProperties(state));
                 chiselSound(world, pos);
             }
         }

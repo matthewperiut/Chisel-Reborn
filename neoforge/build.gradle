@@ -33,6 +33,7 @@ repositories {
 
 dependencies {
     neoForge "net.neoforged:neoforge:$rootProject.neoforge_version"
+    modLocalRuntime "maven.modrinth:athena-ctm:dJgL278E" // Athena 4.0.6
     modApi "dev.architectury:architectury-neoforge:${rootProject.architectury_version}"
 
     common(project(path: ':common', configuration: 'namedElements')) { transitive false }

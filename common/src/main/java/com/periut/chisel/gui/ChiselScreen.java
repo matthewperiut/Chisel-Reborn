@@ -6,6 +6,7 @@ import com.periut.chisel.Chisel;
 import com.periut.chisel.mixins.HandledScreenAccessor;
 import com.periut.cryonicconfig.CryonicConfig;
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.texture.Sprite;
@@ -19,6 +20,8 @@ import net.minecraft.util.Identifier;
 
 public class ChiselScreen extends HandledScreen<ScreenHandler> {
     boolean compactTexture;
+    private ButtonWidget previousPage;
+    private ButtonWidget nextPage;
     public static final Identifier OLD_TEXTURE = Identifier.of(Chisel.MOD_ID, "textures/chiselfabricgui.png");
     public static final Identifier TEXTURE = Identifier.of(Chisel.MOD_ID, "textures/chisel2gui.png");
     public static final int OLD_TEXTURE_WIDTH = 194;
@@ -66,18 +69,46 @@ public class ChiselScreen extends HandledScreen<ScreenHandler> {
         drawMouseoverTooltip(context, mouseX, mouseY);
     }
 
+    private ChiselScreenHandler menu() {
+        return (ChiselScreenHandler) handler;
+    }
+
+    @Override
+    protected void handledScreenTick() {
+        showPageButtons();
+    }
+
+    private void showPageButtons() {
+        previousPage.visible = nextPage.visible = menu().pageCount() > 1;
+    }
+
+    private void turnPage(int button) {
+        client.interactionManager.clickButton(handler.syncId, button);
+    }
+
     @Override
     protected void init() {
         super.init();
         if (compactTexture) {
             titleX = (backgroundWidth - textRenderer.getWidth(title)) / 2;
         }
+        int buttonY = y + (compactTexture ? 2 : 90);
+        previousPage = addDrawableChild(ButtonWidget.builder(Text.literal("<"), b -> turnPage(0))
+                .dimensions(x + (compactTexture ? backgroundWidth - 34 : 14), buttonY, 12, 12).build());
+        nextPage = addDrawableChild(ButtonWidget.builder(Text.literal(">"), b -> turnPage(1))
+                .dimensions(x + (compactTexture ? backgroundWidth - 20 : 40), buttonY, 12, 12).build());
+        showPageButtons();
     }
 
     @Override
     protected void drawForeground(DrawContext context, int mouseX, int mouseY)
     {
       context.drawText(this.textRenderer, this.title, this.titleX, this.titleY, 4210752, false);
+        if (menu().pageCount() > 1) {
+            String label = (menu().page() + 1) + "/" + menu().pageCount();
+            int labelX = compactTexture ? backgroundWidth - 38 - textRenderer.getWidth(label) : 33 - textRenderer.getWidth(label) / 2;
+            context.drawText(textRenderer, label, labelX, compactTexture ? 5 : 105, 0xFF404040, false);
+        }
     }
 
     protected void drawSlot(DrawContext context, Slot slot) {

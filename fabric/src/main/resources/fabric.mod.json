@@ -45,5 +45,8 @@
     "minecraft": [ "1.21", "1.21.1" ],
     "java": ">=21",
     "cryonicconfig": "*"
+  },
+  "recommends": {
+    "athena": "*"
   }
 }

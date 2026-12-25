@@ -38,3 +38,9 @@ versionRange="[0,)"
 modId="cryonicconfig"
 type="required"
 versionRange="[0,)"
+
+[[dependencies.chisel]]
+modId="athena"
+type="optional"
+versionRange="[0,)"
+side="CLIENT"
